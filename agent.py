@@ -18,7 +18,10 @@ logger = logging.getLogger("vet-agent")
 @function_tool
 async def consultar_horarios(context: RunContext, data: str):
     """Consulta horários disponíveis na clínica para uma data (formato YYYY-MM-DD)."""
-    disponiveis = db.horarios_disponiveis(data)
+    try:
+        disponiveis = db.horarios_disponiveis(data)
+    except ValueError as error:
+        return {"disponivel": False, "mensagem": str(error)}
     if not disponiveis:
         return {"disponivel": False, "mensagem": "Sem horários livres nesse dia."}
     return {"disponivel": True, "horarios": disponiveis}
@@ -29,7 +32,10 @@ async def marcar_consulta(context: RunContext, tutor: str, pet: str, data: str, 
     """Marca uma consulta veterinária. data em YYYY-MM-DD, hora em HH:MM."""
     ok, msg = db.agendar(tutor, pet, data, hora)
     if not ok:
-        alternativas = db.horarios_disponiveis(data)
+        try:
+            alternativas = db.horarios_disponiveis(data)
+        except ValueError:
+            alternativas = []
         return {"sucesso": False, "mensagem": msg, "alternativas": alternativas}
     return {"sucesso": True, "mensagem": msg}
 
@@ -42,6 +48,7 @@ class RecepcionistaVet(Agent):
                 f"Hoje é {datetime.now().strftime('%Y-%m-%d')}. "
                 "Colete: nome do tutor, nome do pet, data e horário desejado. "
                 "Sempre confira horários disponíveis antes de marcar. "
+                "Repita o nome do tutor, do pet, a data e a hora; só chame marcar_consulta após o tutor confirmar explicitamente. "
                 "Se o horário já estiver ocupado, ofereça as alternativas retornadas pela ferramenta. "
                 "Seja breve e natural, como uma ligação de telefone real."
             ),
