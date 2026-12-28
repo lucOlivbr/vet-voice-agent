@@ -59,8 +59,8 @@ Com Python 3.10 ou superior, os testes de SQLite usam apenas a biblioteca padrã
 python -m unittest discover -s tests -v
 ```
 
-A suíte verifica horários livres, persistência, rejeição de reserva duplicada, isolamento por data e texto tratado como dado nas consultas SQL. Não acessa provedores, microfone ou banco real.
+A suíte verifica horários livres, persistência, reservas duplicadas, isolamento por data, dados SQL parametrizados, normalização de horários e validação de nomes e datas. Não acessa provedores, microfone ou banco real.
 
-`requirements.txt` preserva as versões declaradas pelo projeto. Os testes do banco não validam a resolução de todas essas dependências nem a integração completa de voz. Esta revisão não executou chamadas a LiveKit/Deepgram/Groq/Cartesia; essa demonstração depende das credenciais, disponibilidade dos modelos, permissões de áudio e eventuais custos das suas contas.
+`requirements.txt` mantém versões fixas, incluindo a atualização de segurança de urllib3 2.8.1. Os testes do banco não validam a resolução de todas essas dependências nem a integração completa de voz. Esta revisão não executou chamadas a LiveKit/Deepgram/Groq/Cartesia; essa demonstração depende das credenciais, disponibilidade dos modelos, permissões de áudio e eventuais custos das suas contas.
 
-O código atual ainda permite datas e horários arbitrários nas chamadas diretas ao banco; validações de domínio são um próximo passo. O projeto é um trabalho de estudo e portfólio, sem implantação em produção comprovada.
+O banco rejeita datas inválidas ou passadas, horários fora de 08:00–17:00 em horas cheias, e nomes vazios ou longos. A validação usa o relógio local do servidor; configure-o para o fuso da clínica. Agendamentos antigos com horário de um dígito são reconhecidos ao verificar conflitos, mas não são modificados automaticamente. Revise dados históricos antes de usar a demonstração com um banco existente. O agente pede confirmação explícita antes de reservar como instrução conversacional; não é uma garantia transacional de autorização. O projeto é um trabalho de estudo e portfólio, sem implantação em produção comprovada.
