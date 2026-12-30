@@ -2,6 +2,18 @@
 
 Projeto de estudo em Python que integra reconhecimento de fala, um modelo de linguagem e síntese de voz para consultar horários e agendar atendimentos de uma clínica veterinária de demonstração.
 
+## Experimente a agenda offline
+
+Na raiz do projeto, use Python 3.10 ou superior com SQLite. A demonstração usa apenas a biblioteca padrão, sem instalar pacotes nem configurar chaves.
+
+```sh
+python demo.py
+```
+
+O roteiro consulta os dez horários de amanhã e reserva 10:00 para Ana e Luna. Quando Bruno tenta o mesmo horário para Bento, a agenda recusa a duplicidade. O programa lê a reserva no SQLite para conferir que Ana e Luna continuam agendadas e mostra os nove horários restantes.
+
+Os nomes são fictícios. Cada execução cria e remove um banco temporário, sem abrir `clinica.db`. O roteiro chama as funções de `db.py` diretamente e não inicia a sessão de voz.
+
 ## Tecnologias
 
 - LiveKit Agents com Python para a sessão de voz.
